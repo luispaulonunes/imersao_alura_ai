@@ -1,0 +1,147 @@
+/* Função: Resetar margens/paddings globais para consistência entre navegadores */
+* {
+    margin: 0;              /* remove espaço padrão */
+    padding: 0;             /* remove preenchimento padrão */
+    box-sizing: border-box; /* inclui border/padding no tamanho total */
+}
+
+/* Função: Definir look and feel base (background, tipografia e layout centralizado) */
+body {
+    background-color: #141414;         /* fundo escuro Netflix */
+    color: white;                     /* texto branco */
+    font-family: Arial, sans-serif;   /* fonte legível */
+    display: flex;                    /* enable flex layout */
+    flex-direction: column;           /* organiza em coluna */
+    align-items: center;              /* centraliza horizontal */
+    justify-content: center;          /* centraliza vertical */
+    min-height: 100vh;                /* ocupa altura toda */
+    position: relative;               /* para posicionar header absoluto */
+}
+
+/* Função: Fixar o header no topo e centralizar na horizontal */
+header {
+    position: absolute;               /* posição absoluta na página */
+    top: 20px;                        /* distacnia do topo */
+    left: 50%;                        /* move para o centro */
+    transform: translateX(-50%);      /* centra de fato */
+}
+
+/* Função: Estilo da marca NETFLIX (cor primária) */
+.logo {
+    font-size: 2rem;                  /* tamanho da fonte do logo */
+    font-weight: bold;                /* peso em negrito */
+    color: #e50914;                   /* vermelho Netflix */
+}
+
+/* Função: Espaçamento do conteúdo principal para não colidir com o header */
+main {
+    text-align: center;               /* texto centralizado */
+    margin-top: 100px;                /* afastar do topo/header */
+}
+
+/* Função: Título principal (perfil) visualmente mais impactante */
+.profile-selection h1 {
+    font-size: 3rem;                  /* torna maior e chamativo */
+    margin-bottom: 2rem;              /* espaço abaixo do título */
+}
+
+/* Função: Dispor perfis em linha com gap e suportar responsividade */
+.profiles {
+    list-style: none;                 /* remove marcadores de lista */
+    display: flex;                    /* layout flex para alinhamento */
+    gap: 2rem;                        /* espaço entre itens */
+    justify-content: center;          /* centraliza as cards */
+    flex-wrap: wrap;                  /* quebra linha em telas pequenas */
+}
+
+/* Função: Card de perfil com feedback de hover */
+.profile {
+    text-align: center;               /* centraliza texto no card */
+    cursor: pointer;                  /* cursor tipo botão */
+    transition: transform 0.3s ease;  /* animação suave no hover */
+}
+
+.profile:hover {
+    transform: scale(1.1);            /* aumenta levemente no hover */
+}
+
+/* Função: Aparência da imagem do perfil e borda ao passar o mouse */
+.profile img {
+    width: 150px;                     /* largura fixa da imagem */
+    height: 150px;                    /* altura fixa da imagem */
+    border-radius: 8px;               /* cantos arredondados */
+    object-fit: cover;                /* cobre o espaço sem distorcer */
+    border: 2px solid transparent;    /* borda inicial invisível */
+}
+
+.profile:hover img {
+    border-color: white;              /* borda branca ao hover */
+}
+
+/* Função: Texto do nome do perfil com espaçamento e tamanho legível */
+.profile p {
+    margin-top: 0.5rem;               /* distância entre imagem e nome */
+    font-size: 1.2rem;                /* tamanho da fonte do nome */
+}
+
+/* Media queries para responsividade */
+
+/* Tablets e menores */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 1.5rem;            /* reduz tamanho do logo */
+    }
+
+    .profile-selection h1 {
+        font-size: 2rem;              /* reduz tamanho do título */
+        margin-bottom: 1.5rem;        /* ajusta margem */
+    }
+
+    .profiles {
+        gap: 1.5rem;                  /* reduz espaço entre perfis */
+    }
+
+    .profile img {
+        width: 120px;                 /* reduz largura da imagem */
+        height: 120px;                /* reduz altura da imagem */
+    }
+
+    .profile p {
+        font-size: 1rem;              /* reduz tamanho da fonte do nome */
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    header {
+        top: 10px;                    /* ajusta posição do header */
+    }
+
+    .logo {
+        font-size: 1.2rem;            /* reduz ainda mais o logo */
+    }
+
+    main {
+        margin-top: 80px;             /* ajusta margem do main */
+    }
+
+    .profile-selection h1 {
+        font-size: 1.5rem;            /* reduz título para mobile */
+        margin-bottom: 1rem;          /* ajusta margem */
+    }
+
+    .profiles {
+        gap: 1rem;                    /* reduz gap */
+        flex-direction: column;       /* empilha perfis verticalmente */
+        align-items: center;          /* centraliza itens */
+    }
+
+    .profile img {
+        width: 100px;                 /* reduz imagem para mobile */
+        height: 100px;                /* reduz altura */
+    }
+
+    .profile p {
+        font-size: 0.9rem;            /* reduz fonte do nome */
+    }
+}
